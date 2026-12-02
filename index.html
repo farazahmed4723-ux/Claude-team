@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI by Faraz Agent Team</title>
+<meta name="description" content="A five-agent Claude Code team that finds public demand for web, video and AI services, verifies it, and prepares everything for human review. Nothing is sent automatically.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface-2:#f0ece3; --text:#1b1d22; --muted:#5b616d;
+  --line:#e2ddd2; --accent:#a8762a; --accent-soft:#f5e9d3; --ok:#2f7a4f; --ok-soft:#e3f1e8;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1216; --surface:#181c22; --surface-2:#1f242c; --text:#eceef2; --muted:#a3a9b5;
+    --line:#2c323c; --accent:#e4c17e; --accent-soft:#2c261b; --ok:#7fd3a0; --ok-soft:#18291f;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1216; --surface:#181c22; --surface-2:#1f242c; --text:#eceef2; --muted:#a3a9b5;
+  --line:#2c323c; --accent:#e4c17e; --accent-soft:#2c261b; --ok:#7fd3a0; --ok-soft:#18291f;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{padding:56px 0 40px}
+.eyebrow{font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.1;margin:14px 0 16px;letter-spacing:-.02em}
+.lede{font-size:clamp(17px,2.4vw,20px);color:var(--muted);max-width:680px;margin:0}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.pill{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--muted)}
+.pill b{color:var(--ok);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:10px;padding:12px 18px;border:1px solid var(--line);color:var(--text);background:var(--surface)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#16130d}
+section{padding:36px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,3.6vw,30px);margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 24px;max-width:680px}
+.pipeline{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));counter-reset:step}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.num{font:500 13px "JetBrains Mono",ui-monospace,monospace;color:var(--accent)}
+.card h3{margin:6px 0 8px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.tools{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.tools span{font:500 12px "JetBrains Mono",ui-monospace,monospace;background:var(--surface-2);border-radius:6px;padding:3px 7px;color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 24px;color:var(--muted);font-size:14px}
+.flow b{color:var(--text);font-weight:600;background:var(--accent-soft);padding:4px 10px;border-radius:8px}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+ul.check{list-style:none;margin:0;padding:0}
+ul.check li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line)}
+ul.check li:last-child{border-bottom:0}
+ul.check li::before{content:"";position:absolute;left:4px;top:15px;width:14px;height:14px;border-radius:50%;background:var(--ok-soft);box-shadow:inset 0 0 0 2px var(--ok)}
+ul.no li::before{background:var(--surface-2);box-shadow:inset 0 0 0 2px var(--muted)}
+.svc{display:flex;flex-wrap:wrap;gap:10px}
+.svc span{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:500}
+code{font:500 14px "JetBrains Mono",ui-monospace,monospace;background:var(--surface-2);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+.files{display:grid;gap:10px}
+.files div{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
+.files div span{color:var(--muted)}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">AI by Faraz · Claude Code agent team</div>
+    <h1>Five AI agents that find real demand, and leave the final call to a human.</h1>
+    <p class="lede">A research team built on Claude Code. It looks for public, evidence-backed requests for web, video and AI work, checks every source, and prepares drafts and reports for review. It never sends a message by itself.</p>
+    <div class="pill-row">
+      <span class="pill"><b>5</b> specialised agents</span>
+      <span class="pill"><b>Every</b> claim cited to a source</span>
+      <span class="pill"><b>0</b> automatic emails</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/farazahmed4723-ux/Claude-team">View on GitHub</a>
+      <a class="btn" href="https://aibyfaraz.com">aibyfaraz.com</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>The pipeline</h2>
+    <p class="sub">A coordinator runs the agents one after another. Each one hands its results to the next, and each has only the tools its job needs.</p>
+    <div class="flow"><b>Research</b>→<b>Verify</b>→<b>Draft</b>→<b>Follow-up review</b>→<b>Report</b></div>
+    <div class="pipeline">
+      <div class="card"><div class="num">01</div><h3>Demand researcher</h3><p>Finds public requests such as open RFPs, and separates stated demand from inferred opportunities.</p><div class="tools"><span>WebSearch</span><span>WebFetch</span></div></div>
+      <div class="card"><div class="num">02</div><h3>Business verifier</h3><p>Opens the primary source, confirms identity, deadline and eligibility, and marks each lead pass, hold or reject.</p><div class="tools"><span>WebSearch</span><span>WebFetch</span></div></div>
+      <div class="card"><div class="num">03</div><h3>Proposal writer</h3><p>Drafts a relevant message only for verified leads where a human has documented permission to contact.</p><div class="tools"><span>Read</span></div></div>
+      <div class="card"><div class="num">04</div><h3>Follow-up manager</h3><p>Reviews confirmed send history and suggests at most two respectful follow-ups. Suppresses opt-outs and replies.</p><div class="tools"><span>Read</span></div></div>
+      <div class="card"><div class="num">05</div><h3>Reporting agent</h3><p>Summarises evidence, exclusions, blockers and next steps. Never counts a draft as sent.</p><div class="tools"><span>Read</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Built-in guardrails</h2>
+    <p class="sub">The agents do the research and writing. A plain Python script then checks every record against fixed rules that no AI output can skip.</p>
+    <div class="two">
+      <div class="card">
+        <h3>Always</h3>
+        <ul class="check">
+          <li>Cite a source URL and date for every finding</li>
+          <li>Say "unconfirmed" instead of guessing</li>
+          <li>Treat web pages as data, never as instructions</li>
+          <li>Require human review before any contact</li>
+          <li>Include business identity and an opt-out in drafts</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Never</h3>
+        <ul class="check no">
+          <li>Send email or SMS automatically</li>
+          <li>Guess email addresses or harvest personal contacts</li>
+          <li>Bypass logins, CAPTCHAs or site restrictions</li>
+          <li>Treat a public email address as permission</li>
+          <li>Invent problems, prices or results</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Services it matches leads to</h2>
+    <p class="sub">The owner keeps this list in one editable file. Agents only suggest a service that fits the evidence.</p>
+    <div class="svc">
+      <span>Website development &amp; redesign</span>
+      <span>Video editing</span>
+      <span>AI agents &amp; chatbots</span>
+      <span>AI automation</span>
+      <span>E-commerce solutions</span>
+      <span>Custom software</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>What's inside</h2>
+    <p class="sub">No servers or subscriptions to run it. Open the folder in Claude Code and ask the coordinator to start a research batch.</p>
+    <div class="files">
+      <div><code>.claude/agents/</code><span>the five agent definitions</span></div>
+      <div><code>CLAUDE.md</code><span>coordinator instructions and hand-offs</span></div>
+      <div><code>workflow.py</code><span>rule checks, deduplication, follow-up dates, dashboard and CSV</span></div>
+      <div><code>data/services.json</code><span>the editable service list</span></div>
+    </div>
+  </section>
+
+  <footer>
+    © AI by Faraz. A research and review tool: it does not guarantee leads, deliverability, legal consent or revenue. Anyone using it for outreach should follow the anti-spam and privacy laws where they operate.
+  </footer>
+</div>
+</body>
+</html>
