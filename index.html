@@ -63,6 +63,7 @@ code{font:500 14px "JetBrains Mono",ui-monospace,monospace;background:var(--surf
 .files div{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
 .files div span{color:var(--muted)}
 footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.voice-card p{margin:0;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -122,6 +123,14 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
     </div>
   </section>
 
+  <section id="voice">
+    <h2>Talk to our AI receptionist</h2>
+    <p class="sub">Ask by voice what AI by Faraz builds, or leave a request for a call back. It's an AI voice agent, and it says so. It won't quote prices or make promises, and a person follows up.</p>
+    <div class="card voice-card">
+      <p id="voice-status">The voice agent is being set up. Please check back soon.</p>
+    </div>
+  </section>
+
   <section>
     <h2>Services it matches leads to</h2>
     <p class="sub">The owner keeps this list in one editable file. Agents only suggest a service that fits the evidence.</p>
@@ -150,5 +159,25 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
     © AI by Faraz. A research and review tool: it does not guarantee leads, deliverability, legal consent or revenue. Anyone using it for outreach should follow the anti-spam and privacy laws where they operate.
   </footer>
 </div>
+<script>
+{
+  // Paste the ElevenLabs agent ID here (it is public, not a secret).
+  // Restrict the agent to this site's domain in ElevenLabs: Agent > Security > Allowed hosts.
+  const AGENT_ID = '';
+  const status = document.getElementById('voice-status');
+  if (AGENT_ID) {
+    const widget = document.createElement('elevenlabs-convai');
+    widget.setAttribute('agent-id', AGENT_ID);
+    document.body.appendChild(widget);
+    const s = document.createElement('script');
+    s.src = 'https://unpkg.com/@elevenlabs/convai-widget-embed';
+    s.async = true;
+    s.type = 'text/javascript';
+    s.onerror = () => { status.textContent = 'The voice agent could not load. Please try again later.'; };
+    document.body.appendChild(s);
+    status.textContent = 'Tap the call button at the bottom right of the screen and allow the microphone to start talking.';
+  }
+}
+</script>
 </body>
 </html>
