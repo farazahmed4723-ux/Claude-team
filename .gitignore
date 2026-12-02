@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+
+# Private research data - kept out of this PUBLIC repo
+data/leads.json
+data/stage1_candidates.json
+data/research-notes.md
+output/

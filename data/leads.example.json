@@ -1,0 +1,25 @@
+[
+  {
+    "id": "example-001",
+    "business": "Fictional Example Studio",
+    "country": "Canada",
+    "niche": "Creative studio",
+    "website": "https://example.com",
+    "source_url": "https://example.com",
+    "checked_on": "2026-12-01",
+    "demand_type": "inferred",
+    "evidence": "Fictional example only, not a real opportunity.",
+    "service": "Website development and redesign",
+    "verification": "hold",
+    "verification_note": "Demonstration record; not independently verified.",
+    "contact_email": "",
+    "permission_confirmed": false,
+    "permission_basis": "none",
+    "permission_evidence": "",
+    "status": "new",
+    "initial_sent_on": "",
+    "followup_sent_dates": [],
+    "subject": "",
+    "draft": ""
+  }
+]
